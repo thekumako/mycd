@@ -1,0 +1,14 @@
+/dist/
+/native/denoise/target/
+/internal/rtc/media.zip
+/internal/rtc/media.json
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.res
+*.syso
+.env
+.env.*

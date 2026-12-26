@@ -1,0 +1,78 @@
+#pragma once
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef void (*share_peer_fn)(void* user, int32_t joined, const char* uid);
+
+#ifdef __cplusplus
+}
+#endif
+
+enum {
+    SHARE_OK = 0,
+    SHARE_ERR_NOT_STARTED = -1,
+    SHARE_ERR_LOAD = -3,
+    SHARE_ERR_ENGINE = -4,
+    SHARE_ERR_SOURCE = -5,
+    SHARE_ERR_STATE = -6,
+    SHARE_ERR_JOIN = -10,
+    SHARE_ERR_ENCODER = -11,
+    SHARE_ERR_CAPTURE = -12,
+    SHARE_ERR_PUBLISH = -13,
+    SHARE_ERR_TOKEN = -14,
+    SHARE_ERR_AUDIO = -15,
+    SHARE_ERR_VOLUME = -17,
+    SHARE_ERR_DATA_STREAM = -18,
+};
+
+enum {
+    SHARE_EV_ROOM_STATE = 1,
+    SHARE_EV_FIRST_FRAME = 2,
+    SHARE_EV_SIZE_CHANGED = 3,
+    SHARE_EV_TOKEN_WILL_EXPIRE = 4,
+    SHARE_EV_STATS = 5,
+    SHARE_EV_ERROR = 6,
+    SHARE_EV_VIDEO_STATE = 7,
+    SHARE_EV_SOURCE_GONE = 8,
+    SHARE_EV_PAUSED = 9,
+    SHARE_EV_WGC_SUBMITTED = 10,
+    SHARE_EV_WGC_RATE = 11,
+    SHARE_EV_SENT_RATE = 12,
+    SHARE_EV_AUDIO_ERROR = 13,
+};
+
+enum {
+    SHARE_WEV_ROOM_STATE = 1,
+    SHARE_WEV_PUBLISH = 2,
+    SHARE_WEV_TOKEN_WILL_EXPIRE = 3,
+    SHARE_WEV_STATS = 4,
+    SHARE_WEV_VOLUME = 5,
+    SHARE_WEV_ENDED = 6,
+    SHARE_WEV_PAUSED = 7,
+    SHARE_WEV_PEERS_RESET = 8,
+};
+
+enum {
+    AGORA_VEV_JOINED = 1,
+    AGORA_VEV_REJOINED = 2,
+    AGORA_VEV_CONNECTION_STATE = 3,
+    AGORA_VEV_USER_JOINED = 4,
+    AGORA_VEV_USER_OFFLINE = 5,
+    AGORA_VEV_TOKEN_WILL_EXPIRE = 6,
+    AGORA_VEV_REQUEST_TOKEN = 7,
+    AGORA_VEV_VOLUME = 8,
+    AGORA_VEV_RTC_STATS = 9,
+    AGORA_VEV_NETWORK_QUALITY = 10,
+    AGORA_VEV_LOCAL_AUDIO_STATS = 11,
+    AGORA_VEV_REMOTE_AUDIO_STATS = 12,
+    AGORA_VEV_ERROR = 13,
+    AGORA_VEV_LEAVE = 14,
+};
+
+enum {
+    SHARE_FRAME_I420 = 6,
+};

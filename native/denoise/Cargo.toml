@@ -1,0 +1,17 @@
+[package]
+name = "cdapp_denoise"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-only"
+
+[lib]
+crate-type = ["staticlib"]
+path = "lib.rs"
+
+[dependencies]
+wasmtime = { version = "=50.0.1", default-features = false, features = ["cranelift", "runtime", "std"] }
+
+[profile.release]
+opt-level = 2
+debug = false
